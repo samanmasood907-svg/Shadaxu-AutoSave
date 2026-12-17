@@ -20,7 +20,7 @@ jobs:
 
       - name: Compile AutoSave.asi
         run: |
-          cl.exe /O2 /EHsc /LD AutoSave.cpp /OUT:AutoSave.asi
+          cl.exe /O2 /EHsc /LD AutoSave.cpp User32.lib /Fe:AutoSave.asi
 
       - name: Upload AutoSave.asi Artifact
         uses: actions/upload-artifact@v4

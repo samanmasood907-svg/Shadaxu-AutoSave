@@ -18,13 +18,9 @@ jobs:
         with:
           arch: x64
 
-      - name: Download ScriptHookV SDK
-        run: |
-          git clone --depth 1 https://github.com sdk
-
       - name: Compile AutoSave.asi
         run: |
-          cl.exe /O2 /EHsc /LD AutoSave.cpp /I "sdk/inc" /link "sdk/lib/ScriptHookV.lib" /OUT:AutoSave.asi
+          cl.exe /O2 /EHsc /LD AutoSave.cpp /OUT:AutoSave.asi
 
       - name: Upload AutoSave.asi Artifact
         uses: actions/upload-artifact@v4

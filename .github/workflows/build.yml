@@ -20,8 +20,7 @@ jobs:
 
       - name: Download ScriptHookV SDK
         run: |
-          curl.exe -L -A "Mozilla/5.0" "http://dev-c.com" -o sdk.zip
-          Expand-Archive -Path "sdk.zip" -DestinationPath "sdk" -Force
+          git clone --depth 1 https://github.com sdk
 
       - name: Compile AutoSave.asi
         run: |
